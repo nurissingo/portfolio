@@ -3,524 +3,313 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="description" content="Боранбек Нұрислам — Full-stack Developer. Профессионал деңгейде код арқылы сайттар жасаймын, деплой жасап беремін. Шымкент.">
+  <meta name="description" content="Боранбек Нұрислам — Full-stack Developer. Кодпен жазылған сайттар, деплой, Шымкент.">
+  <meta name="theme-color" content="#101114">
   <title>Боранбек Нұрислам | Full-stack Developer</title>
   <link rel="icon" href="images/logo.jpg" type="image/jpeg">
   <link rel="apple-touch-icon" href="images/logo.jpg">
-
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <!-- Font Awesome Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div id="webgl-root" class="webgl-root"></div>
-
-  <!-- Артқы фон — неонды бұлдыр шеңберлер -->
-  <div class="bg-orbs" aria-hidden="true">
-    <div class="orb orb-purple"></div>
-    <div class="orb orb-blue"></div>
-    <div class="orb orb-violet"></div>
-  </div>
-
-  <!-- ===== HEADER / NAVIGATION ===== -->
   <header class="header" id="header">
-    <nav class="nav glass" aria-label="Негізгі навигация">
-      <a href="#hero" class="nav__logo" aria-label="NURIS.dev — басты бет">
-        <img src="images/logo.jpg" alt="NURIS.dev" class="nav__logo-img" width="160" height="160">
+    <div class="container header__inner">
+      <a href="#hero" class="brand" aria-label="NURIS.dev — басты бет">
+        <img src="images/logo.jpg" alt="" width="36" height="36">
+        <span>NURIS.dev</span>
       </a>
 
-      <button class="nav__toggle" id="navToggle" aria-label="Мәзірді ашу" aria-expanded="false">
+      <button class="nav__toggle" id="navToggle" aria-label="Мәзірді ашу" aria-expanded="false" aria-controls="navLinks">
         <span></span>
         <span></span>
         <span></span>
       </button>
 
-      <ul class="nav__links" id="navLinks">
-        <li><a href="#about" class="nav__link">Мен туралы</a></li>
-        <li><a href="#projects" class="nav__link">Жобалар</a></li>
-        <li><a href="#services" class="nav__link">Қызметтер</a></li>
-        <li><a href="#contact" class="nav__link nav__link--cta">Контактілер</a></li>
-      </ul>
-    </nav>
+      <nav aria-label="Негізгі навигация">
+        <ul class="nav__links" id="navLinks">
+          <li><a href="#about" class="nav__link">Мен туралы</a></li>
+          <li><a href="#projects" class="nav__link">Жобалар</a></li>
+          <li><a href="#services" class="nav__link">Қызметтер</a></li>
+          <li><a href="#contact" class="nav__link nav__link--cta">Байланысу</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
   <main>
-
-    <!-- ===== HERO SECTION ===== -->
     <section class="hero" id="hero">
       <div class="container hero__grid">
-        <div class="hero__content">
-          <span class="hero__badge glass">✦ Full-stack Developer / Web-әзірлеуші · Шымкент / Алматы</span>
-          <h1 class="hero__title">
-            Күрделі сайттарды <span class="gradient-text">таза кодпен</span> жинап, деплойға дейін беремін
-          </h1>
-          <p class="hero__desc">
-            Tilda мен Canva емес — толықтай кодпен жазылған, сіздің сілтемеңізбен жұмыс істейтін сайт.
-          </p>
+        <div class="hero__copy">
+          <p class="eyebrow">Full-stack Developer · Шымкент</p>
+          <h1>Боранбек Нұрислам</h1>
+          <p class="lead">Күрделі сайттарды таза кодпен жинап, деплойға дейін беремін.</p>
+          <p class="muted">Tilda мен Canva емес — толықтай кодпен жазылған, сіздің сілтемеңізбен жұмыс істейтін сайт.</p>
           <div class="hero__actions">
-            <a href="#projects" class="btn btn--primary">
-              <span>Жұмыстарды көру</span>
-              <i class="fa-solid fa-arrow-right"></i>
+            <a href="#projects" class="btn btn--primary">Жұмыстарды көру</a>
+            <a href="#contact" class="btn btn--ghost">Байланысу</a>
+          </div>
+          <ul class="facts">
+            <li><strong>Full-stack</strong><span>Әзірлеуші</span></li>
+            <li><strong>SEO</strong><span>Дайын құрылым</span></li>
+            <li><strong>100%</strong><span>Таза код</span></li>
+          </ul>
+        </div>
+
+        <figure class="hero__photo">
+          <img
+            src="images/portrait.png"
+            alt="Боранбек Нұрислам — Full-stack Developer"
+            width="768"
+            height="1024"
+          >
+          <figcaption>Шымкент, Қазақстан</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">Мен туралы</p>
+          <h2>Кәсіби тәжірибе</h2>
+        </div>
+        <div class="about">
+          <div class="about__text">
+            <p>Мен — ақпараттық жүйелер және бағдарламалық инженерия бағытында маманданған <strong>Full-stack Developer</strong>. Манап Өтебаев атындағы жоғарғы жаңа технологиялар колледжін «Бағдарламалық қамтамасыз ету» мамандығы бойынша аяқтадым.</p>
+            <p>Клиенттің мәселесін шешетін, іздеу жүйелеріне ыңғайлы және телефонда анық жұмыс істейтін сайттар жасаймын.</p>
+            <ul class="checks">
+              <li>SEO-ға ыңғайлы құрылым</li>
+              <li>Телефонда мінсіз жұмыс</li>
+              <li>Сапалы код пен таза дизайн</li>
+            </ul>
+          </div>
+          <div class="stack">
+            <h3>Технологиялар</h3>
+            <ul>
+              <li>HTML5</li>
+              <li>CSS3</li>
+              <li>JavaScript</li>
+              <li>React</li>
+              <li>Python</li>
+              <li>SQL</li>
+              <li>C#</li>
+              <li>Git</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">Портфолио</p>
+          <h2>Таңдаулы жобалар</h2>
+        </div>
+
+        <div class="projects">
+          <article class="project">
+            <a class="project__shot" href="https://ai-stud.space" target="_blank" rel="noopener">
+              <img src="images/aistud.png" alt="AI Stud Space" width="1024" height="576" loading="lazy">
             </a>
-            <a href="#contact" class="btn btn--ghost">
-              <span>Байланысу</span>
+            <div class="project__body">
+              <p class="project__cat">EdTech / AI</p>
+              <h3>AI Stud Space</h3>
+              <p>Студенттерге арналған ақылды жоспарлаушы: сабақ кестесі, үй тапсырмалары, AI көмекшісі, тіркелу және жеке кабинет.</p>
+              <ul class="tags"><li>Next.js</li><li>TypeScript</li><li>AI</li></ul>
+              <div class="project__links">
+                <a href="https://ai-stud.space" target="_blank" rel="noopener">Сайтты ашу</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project">
+            <a class="project__shot" href="https://nurissingo.github.io/abadan-site/" target="_blank" rel="noopener">
+              <img src="images/abadan.png" alt="Abadan" width="1024" height="484" loading="lazy">
             </a>
-          </div>
-          <div class="hero__stats">
-            <div class="hero__stat glass">
-              <strong>Full-stack</strong>
-              <span>Әзірлеуші</span>
+            <div class="project__body">
+              <p class="project__cat">Білім беру</p>
+              <h3>Abadan</h3>
+              <p>Ұлттық білім беру лагерінің ресми сайты: өмірбаян, бағдарлама және өтінім қабылдау.</p>
+              <ul class="tags"><li>HTML5</li><li>CSS3</li><li>JavaScript</li></ul>
+              <div class="project__links">
+                <a href="https://nurissingo.github.io/abadan-site/" target="_blank" rel="noopener">Сайтты ашу</a>
+                <a href="https://github.com/nurissingo/abadan-site" target="_blank" rel="noopener">Код</a>
+              </div>
             </div>
-            <div class="hero__stat glass">
-              <strong>SEO</strong>
-              <span>Дайын құрылым</span>
-            </div>
-            <div class="hero__stat glass">
-              <strong>100%</strong>
-              <span>Таза код</span>
-            </div>
-          </div>
-        </div>
+          </article>
 
-        <!-- 3D ноутбук canvas-та; мұнда тек портрет -->
-        <div class="hero__visual hero__visual--portrait-only">
-          <div class="hero__portrait glass">
-            <img
-              src="images/portrait.png"
-              alt="Боранбек Нұрислам — Full-stack Developer"
-              class="hero__portrait-img"
-              loading="eager"
-            >
-            <div class="hero__portrait-ring" aria-hidden="true"></div>
-          </div>
+          <article class="project">
+            <a class="project__shot" href="https://www.tulparautokaz.kz/index.html" target="_blank" rel="noopener">
+              <img src="images/tulparautokaz.png" alt="TulparAutoKaz" width="1024" height="483" loading="lazy">
+            </a>
+            <div class="project__body">
+              <p class="project__cat">Автокөлік</p>
+              <h3>TulparAutoKaz</h3>
+              <p>Премиум автокөліктерді шетелден Қазақстанға жеткізіп сататын компания сайты.</p>
+              <ul class="tags"><li>HTML5</li><li>CSS3</li><li>Node.js</li></ul>
+              <div class="project__links">
+                <a href="https://www.tulparautokaz.kz/index.html" target="_blank" rel="noopener">Сайтты ашу</a>
+                <a href="https://github.com/nurissingo/tulparautokaz" target="_blank" rel="noopener">Код</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project">
+            <a class="project__shot" href="https://pravaalu.kz" target="_blank" rel="noopener">
+              <img src="images/pravaalu.png" alt="Prava Aluga Daindyq" width="1024" height="576" loading="lazy">
+            </a>
+            <div class="project__body">
+              <p class="project__cat">Білім беру</p>
+              <h3>Prava Aluga Daindyq</h3>
+              <p>Жүргізуші емтиханына дайындық: 1500+ сұрақ, 32 тақырып, сынақ емтиханы, курстар және админ панелі. KZ, RU, EN.</p>
+              <ul class="tags"><li>React</li><li>Node.js</li><li>SQL</li></ul>
+              <div class="project__links">
+                <a href="https://pravaalu.kz" target="_blank" rel="noopener">Сайтты ашу</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project">
+            <a class="project__shot" href="https://nurissingo.github.io/trade-flow/" target="_blank" rel="noopener">
+              <img src="images/tradeflow.png" alt="Trade Flow" width="1024" height="576" loading="lazy">
+            </a>
+            <div class="project__body">
+              <p class="project__cat">Білім беру</p>
+              <h3>Trade Flow</h3>
+              <p>Трейдинг курстары: онлайн және офлайн бағдарлама, команда және өтінім қалдыру.</p>
+              <ul class="tags"><li>HTML5</li><li>CSS3</li><li>JavaScript</li></ul>
+              <div class="project__links">
+                <a href="https://nurissingo.github.io/trade-flow/" target="_blank" rel="noopener">Сайтты ашу</a>
+                <a href="https://github.com/nurissingo/trade-flow" target="_blank" rel="noopener">Код</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project">
+            <a class="project__shot" href="https://ophthalmodoc.vercel.app/" target="_blank" rel="noopener">
+              <img src="images/ophthalmodoc.png" alt="OphthalmoDoc" width="1024" height="576" loading="lazy">
+            </a>
+            <div class="project__body">
+              <p class="project__cat">Медицина</p>
+              <h3>OphthalmoDoc</h3>
+              <p>Офтальмолог Сақтан Айгерім Бердібекқызының қабылдау сайты: қызметтер, онлайн жазылу, админ-панель. Қазақ және орыс тілінде.</p>
+              <ul class="tags"><li>Next.js</li><li>TypeScript</li><li>Supabase</li></ul>
+              <div class="project__links">
+                <a href="https://ophthalmodoc.vercel.app/" target="_blank" rel="noopener">Сайтты ашу</a>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- ===== 3D SCROLL STAGE (Section 1–3) ===== -->
-    <div id="scroll-stage" class="scroll-stage">
-
-    <section class="about section scroll-section" id="about" data-section="1">
+    <section class="section" id="services">
       <div class="container">
-        <div class="section__header">
-          <span class="section__tag">Мен туралы</span>
-          <h2 class="section__title">Кәсіби <span class="gradient-text">тәжірибе</span></h2>
+        <div class="section__head">
+          <p class="eyebrow">Қызметтер</p>
+          <h2>Не істеймін</h2>
         </div>
-
-        <div class="about__grid">
-          <div class="about__text glass">
-            <p>
-              Мен — ақпараттық жүйелер және бағдарламалық инженерия бағытында маманданған <strong>Full-stack Developer</strong> / веб-әзірлеушімін. Манап Өтебаев атындағы жоғарғы жаңа технологиялар колледжін «Бағдарламалық қамтамасыз ету» мамандығы бойынша аяқтадым.
-            </p>
-            <p>
-              Теория мен практиканы ұштастыра отырып, клиенттердің мәселесін шешетін, іздеу жүйелеріне (SEO) ыңғайлы және мобильді телефондарда мінсіз жұмыс істейтін сайттар жасаймын. Сапалы код пен заманауи дизайн — менің басты ұстанымым.
-            </p>
-            <ul class="about__highlights">
-              <li><i class="fa-solid fa-check"></i> SEO-ға ыңғайлы құрылым</li>
-              <li><i class="fa-solid fa-check"></i> Мобильді телефондарда мінсіз жұмыс</li>
-              <li><i class="fa-solid fa-check"></i> Сапалы код пен заманауи дизайн</li>
+        <div class="services">
+          <article class="service">
+            <h3>Landing және визитка</h3>
+            <p>Жаңа бизнес пен жеке маманға арналған бір беттік сайт.</p>
+            <ul class="checks">
+              <li>Таза UI</li>
+              <li>Алдымен телефонға</li>
+              <li>Байланыс формасы</li>
+              <li>Доменге қосу</li>
             </ul>
-          </div>
-
-          <div class="tech-stack">
-            <h3 class="tech-stack__title">Технологиялар</h3>
-            <div class="tech-stack__grid">
-              <div class="tech-tag glass">
-                <i class="fa-brands fa-html5"></i>
-                <span>HTML5</span>
-              </div>
-              <div class="tech-tag glass">
-                <i class="fa-brands fa-css3-alt"></i>
-                <span>CSS3</span>
-              </div>
-              <div class="tech-tag glass">
-                <i class="fa-brands fa-js"></i>
-                <span>JavaScript</span>
-              </div>
-              <div class="tech-tag glass">
-                <i class="fa-brands fa-react"></i>
-                <span>React</span>
-              </div>
-              <div class="tech-tag glass">
-                <i class="fa-brands fa-python"></i>
-                <span>Python</span>
-              </div>
-              <div class="tech-tag glass">
-                <i class="fa-solid fa-database"></i>
-                <span>SQL</span>
-              </div>
-              <div class="tech-tag glass">
-                <i class="fa-brands fa-microsoft"></i>
-                <span>C#</span>
-              </div>
-              <div class="tech-tag glass">
-                <i class="fa-brands fa-git-alt"></i>
-                <span>Git</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="projects section scroll-section" id="projects" data-section="2">
-      <div class="container">
-        <div class="section__header">
-          <span class="section__tag">Портфолио</span>
-          <h2 class="section__title">Таңдаулы <span class="gradient-text">жобалар</span></h2>
-          <p class="section__desc">Соңғы жобаларымнан бірнеше мысал</p>
-        </div>
-
-        <div class="projects__grid">
-          <!-- Жоба 1: AI Stud Space -->
-          <article class="project-card glass">
-            <div class="project-card__image">
-              <img
-                src="images/aistud.png"
-                alt="AI Stud Space — студенттерге арналған AI жоспарлаушы"
-                class="project-card__img"
-                loading="lazy"
-              >
-              <div class="project-card__overlay">
-                <span class="project-card__category">EdTech / AI</span>
-              </div>
-            </div>
-            <div class="project-card__body">
-              <h3 class="project-card__title">AI Stud Space</h3>
-              <p class="project-card__desc">Студенттерге арналған ақылды жоспарлаушы. Сабақ кестесі, үй тапсырмалары, AI көмекшісі, тіркелу жүйесі және жеке кабинет — бір платформада.</p>
-              <div class="project-card__tags">
-                <span>Next.js</span>
-                <span>TypeScript</span>
-                <span>AI</span>
-              </div>
-              <div class="project-card__actions">
-                <a href="https://ai-stud.space" class="btn btn--sm btn--primary" target="_blank" rel="noopener">
-                  <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
-                </a>
-              </div>
-            </div>
+            <a href="#contact" class="btn btn--ghost btn--full">Тапсырыс беру</a>
           </article>
-
-          <!-- Жоба 2: Abadan -->
-          <article class="project-card glass">
-            <div class="project-card__image">
-              <img
-                src="images/abadan.png"
-                alt="Abadan — ұлттық тәрбие лагері веб-сайты"
-                class="project-card__img"
-                loading="lazy"
-              >
-              <div class="project-card__overlay">
-                <span class="project-card__category">Білім беру</span>
-              </div>
-            </div>
-            <div class="project-card__body">
-              <h3 class="project-card__title">Abadan</h3>
-              <p class="project-card__desc">Ұлттық білім беру лагері жобасына арналған ресми веб-сайт. Лагерь негізін қалаушының өмірбаяны, бағдарлама және клиенттерден өтінім қабылдау жүйесі толық іске асырылған.</p>
-              <div class="project-card__tags">
-                <span>HTML5</span>
-                <span>CSS3</span>
-                <span>JavaScript</span>
-              </div>
-              <div class="project-card__actions">
-                <a href="https://nurissingo.github.io/abadan-site/" class="btn btn--sm btn--primary" target="_blank" rel="noopener">
-                  <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
-                </a>
-                <a href="https://github.com/nurissingo/abadan-site" class="btn btn--sm btn--ghost" target="_blank" rel="noopener">
-                  <i class="fa-brands fa-github"></i> Source Code
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Жоба 3: TulparAutoKaz -->
-          <article class="project-card glass">
-            <div class="project-card__image">
-              <img
-                src="images/tulparautokaz.png"
-                alt="TulparAutoKaz — премиум автокөлік сайты"
-                class="project-card__img"
-                loading="lazy"
-              >
-              <div class="project-card__overlay">
-                <span class="project-card__category">Автокөлік</span>
-              </div>
-            </div>
-            <div class="project-card__body">
-              <h3 class="project-card__title">TulparAutoKaz</h3>
-              <p class="project-card__desc">Премиум автокөліктерді шет елден Қазақстанға жеткізіп сататын компанияның жеке сайты.</p>
-              <div class="project-card__tags">
-                <span>HTML5</span>
-                <span>CSS3</span>
-                <span>Node.js</span>
-              </div>
-              <div class="project-card__actions">
-                <a href="https://www.tulparautokaz.kz/index.html" class="btn btn--sm btn--primary" target="_blank" rel="noopener">
-                  <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
-                </a>
-                <a href="https://github.com/nurissingo/tulparautokaz" class="btn btn--sm btn--ghost" target="_blank" rel="noopener">
-                  <i class="fa-brands fa-github"></i> Source Code
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Жоба 4: Prava Aluga Daindyq -->
-          <article class="project-card glass">
-            <div class="project-card__image">
-              <img
-                src="images/pravaalu.png"
-                alt="Prava Aluga Daindyq — жол қозғалысы ережелері онлайн платформасы"
-                class="project-card__img"
-                loading="lazy"
-              >
-              <div class="project-card__overlay">
-                <span class="project-card__category">Білім беру</span>
-              </div>
-            </div>
-            <div class="project-card__body">
-              <h3 class="project-card__title">Prava Aluga Daindyq</h3>
-              <p class="project-card__desc">Автожарық рұқсат емтиханына дайындық онлайн-платформасы. 1500+ сұрақ базасы, 32 тақырыптық бөлім, 9 жүргізуші санаты, сынақ емтиханы, курстар мен тесттер, жазылым жүйесі және админ панелі — KZ, RU, EN тілдерінде.</p>
-              <div class="project-card__tags">
-                <span>React</span>
-                <span>Node.js</span>
-                <span>SQL</span>
-              </div>
-              <div class="project-card__actions">
-                <a href="https://pravaalu.kz" class="btn btn--sm btn--primary" target="_blank" rel="noopener">
-                  <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Жоба 5: Trade Flow -->
-          <article class="project-card glass">
-            <div class="project-card__image">
-              <img
-                src="images/tradeflow.png"
-                alt="Trade Flow — трейдинг курстары веб-сайты"
-                class="project-card__img"
-                loading="lazy"
-              >
-              <div class="project-card__overlay">
-                <span class="project-card__category">Білім беру</span>
-              </div>
-            </div>
-            <div class="project-card__body">
-              <h3 class="project-card__title">Trade Flow</h3>
-              <p class="project-card__desc">Трейдинг курстарына арналған сайт. Онлайн және офлайн курстар, команда, миссия және өтінім қалдыру беттері толық іске асырылған.</p>
-              <div class="project-card__tags">
-                <span>HTML5</span>
-                <span>CSS3</span>
-                <span>JavaScript</span>
-              </div>
-              <div class="project-card__actions">
-                <a href="https://nurissingo.github.io/trade-flow/" class="btn btn--sm btn--primary" target="_blank" rel="noopener">
-                  <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
-                </a>
-                <a href="https://github.com/nurissingo/trade-flow" class="btn btn--sm btn--ghost" target="_blank" rel="noopener">
-                  <i class="fa-brands fa-github"></i> Source Code
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Жоба 6: OphthalmoDoc -->
-          <article class="project-card glass">
-            <div class="project-card__image">
-              <img
-                src="images/ophthalmodoc.png"
-                alt="OphthalmoDoc — офтальмолог қабылдау сайты"
-                class="project-card__img"
-                loading="lazy"
-              >
-              <div class="project-card__overlay">
-                <span class="project-card__category">Медицина</span>
-              </div>
-            </div>
-            <div class="project-card__body">
-              <h3 class="project-card__title">OphthalmoDoc</h3>
-              <p class="project-card__desc">Офтальмолог Сақтан Айгерім Бердібекқызының жеке қабылдау сайты. Дәрігер туралы ақпарат, қызметтер, онлайн жазылу және админ-панель — қазақ және орыс тілдерінде.</p>
-              <div class="project-card__tags">
-                <span>Next.js</span>
-                <span>TypeScript</span>
-                <span>Supabase</span>
-              </div>
-              <div class="project-card__actions">
-                <a href="https://ophthalmodoc.vercel.app/" class="btn btn--sm btn--primary" target="_blank" rel="noopener">
-                  <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
-                </a>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="services section scroll-section" id="services" data-section="3">
-      <div class="container">
-        <div class="section__header">
-          <span class="section__tag">Қызметтер</span>
-          <h2 class="section__title">Мен ұсынатын <span class="gradient-text">қызметтер</span></h2>
-          <p class="section__desc">Жобаңызға сай келетін шешімді таңдап, байланысыңыз</p>
-        </div>
-
-        <div class="services__grid">
-          <div class="service-card glass">
-            <div class="service-card__icon">
-              <i class="fa-solid fa-pager"></i>
-            </div>
-            <h3 class="service-card__title">Landing Page және Визитка сайттар</h3>
-            <p class="service-card__desc">
-              Нарыққа жаңадан шыққан бизнестер немесе жеке мамандар үшін ең тиімді бір беттік сайттар.
-            </p>
-            <ul class="service-card__features">
-              <li><i class="fa-solid fa-check"></i> Заманауи UI/UX дизайн</li>
-              <li><i class="fa-solid fa-check"></i> Mobile-first құрылым</li>
-              <li><i class="fa-solid fa-check"></i> Байланыс формасы</li>
-              <li><i class="fa-solid fa-check"></i> Деплой және доменге қосу</li>
+          <article class="service service--featured">
+            <p class="service__badge">Танымал</p>
+            <h3>Веб-қосымша және backend</h3>
+            <p>Тіркелу, дерекқор және админ панелі бар жүйелер.</p>
+            <ul class="checks">
+              <li>Дерекқор</li>
+              <li>Тіркелу жүйесі</li>
+              <li>Админ панелі</li>
+              <li>API</li>
             </ul>
             <a href="#contact" class="btn btn--primary btn--full">Тапсырыс беру</a>
-          </div>
-
-          <div class="service-card glass service-card--featured">
-            <div class="service-card__badge">Танымал</div>
-            <div class="service-card__icon">
-              <i class="fa-solid fa-server"></i>
-            </div>
-            <h3 class="service-card__title">Күрделі веб-қосымшалар мен Backend</h3>
-            <p class="service-card__desc">
-              Деректер қорымен жұмыс істейтін, қолданушы тіркеле алатын және админ панелі бар функционалды жүйелер.
-            </p>
-            <ul class="service-card__features">
-              <li><i class="fa-solid fa-check"></i> Деректер қоры интеграциясы</li>
-              <li><i class="fa-solid fa-check"></i> Пайдаланушы тіркелу жүйесі</li>
-              <li><i class="fa-solid fa-check"></i> Админ басқару панелі</li>
-              <li><i class="fa-solid fa-check"></i> API әзірлеу</li>
+          </article>
+          <article class="service">
+            <h3>Жөндеу және жылдамдық</h3>
+            <p>Дайын сайттағы қателерді түзету, жылдамдату және кодты ретке келтіру.</p>
+            <ul class="checks">
+              <li>Багтарды жөндеу</li>
+              <li>Жылдамдық</li>
+              <li>Код сапасы</li>
+              <li>SEO аудит</li>
             </ul>
-            <a href="#contact" class="btn btn--primary btn--full">Тапсырыс беру</a>
-          </div>
-
-          <div class="service-card glass">
-            <div class="service-card__icon">
-              <i class="fa-solid fa-gauge-high"></i>
-            </div>
-            <h3 class="service-card__title">Сайттарды реттеу және оптимизация</h3>
-            <p class="service-card__desc">
-              Дайын сайттардағы қателерді (багтарды) жөндеу, жылдамдығын арттыру және код сапасын жақсарту.
-            </p>
-            <ul class="service-card__features">
-              <li><i class="fa-solid fa-check"></i> Багтарды жөндеу</li>
-              <li><i class="fa-solid fa-check"></i> Жылдамдықты арттыру</li>
-              <li><i class="fa-solid fa-check"></i> Код сапасын жақсарту</li>
-              <li><i class="fa-solid fa-check"></i> SEO аудит</li>
-            </ul>
-            <a href="#contact" class="btn btn--primary btn--full">Тапсырыс беру</a>
-          </div>
+            <a href="#contact" class="btn btn--ghost btn--full">Тапсырыс беру</a>
+          </article>
         </div>
       </div>
     </section>
 
-    </div>
-    <!-- ===== /3D SCROLL STAGE ===== -->
-
-    <!-- ===== CONTACT ===== -->
-    <section class="contact section" id="contact">
+    <section class="section" id="contact">
       <div class="container">
-        <div class="section__header">
-          <span class="section__tag">Байланыс</span>
-          <h2 class="section__title">Жобаңызды <span class="gradient-text">талқылайық</span></h2>
-          <p class="section__desc">Форманы толтырыңыз — хабарлама WhatsApp-қа ашылады</p>
+        <div class="section__head">
+          <p class="eyebrow">Байланыс</p>
+          <h2>Жобаңызды талқылайық</h2>
+          <p class="muted">Форманы толтырсаңыз, хабарлама WhatsApp-та ашылады.</p>
         </div>
 
-        <div class="contact__grid">
-          <form class="contact__form glass" id="contactForm" novalidate>
-            <div class="form-group">
+        <div class="contact">
+          <form class="form" id="contactForm" novalidate>
+            <div class="field">
               <label for="name">Атыңыз</label>
-              <input type="text" id="name" name="name" placeholder="Атыңызды енгізіңіз" required>
-              <span class="form-error" id="nameError"></span>
+              <input type="text" id="name" name="name" placeholder="Атыңыз" required autocomplete="name">
+              <span class="field__error" id="nameError"></span>
             </div>
-            <div class="form-group">
+            <div class="field">
               <label for="email">Пошта</label>
-              <input type="email" id="email" name="email" placeholder="email@example.com" required>
-              <span class="form-error" id="emailError"></span>
+              <input type="email" id="email" name="email" placeholder="email@example.com" required autocomplete="email">
+              <span class="field__error" id="emailError"></span>
             </div>
-            <div class="form-group">
+            <div class="field">
               <label for="message">Хабарлама</label>
-              <textarea id="message" name="message" rows="5" placeholder="Жобаңыз туралы қысқаша жазыңыз..." required></textarea>
-              <span class="form-error" id="messageError"></span>
+              <textarea id="message" name="message" rows="4" placeholder="Жоба туралы қысқаша жазыңыз" required></textarea>
+              <span class="field__error" id="messageError"></span>
             </div>
-            <button type="submit" class="btn btn--primary btn--full">
-              <span>WhatsApp арқылы жіберу</span>
-              <i class="fa-brands fa-whatsapp"></i>
-            </button>
-            <p class="form-hint">Жіберу батырмасын басқанда WhatsApp ашылады — хабарламаны растап жіберіңіз</p>
-            <div class="form-success" id="formSuccess" hidden>
-              <i class="fa-brands fa-whatsapp"></i>
-              <span>WhatsApp ашылды! Хабарламаны растап жіберіңіз — жақын арада жауап беремін.</span>
-            </div>
+            <button type="submit" class="btn btn--primary btn--full">WhatsApp арқылы жіберу</button>
+            <p class="form__hint">Батырманы басқанда WhatsApp ашылады — хабарламаны растап жіберіңіз.</p>
+            <p class="form__success" id="formSuccess" hidden>WhatsApp ашылды. Хабарламаны растап жіберіңіз — жақын арада жауап беремін.</p>
           </form>
 
-          <div class="contact__info">
-            <div class="contact__card glass">
-              <i class="fa-solid fa-envelope"></i>
-              <div>
-                <strong>Email</strong>
-                <a href="mailto:nachonike17@gmail.com">nachonike17@gmail.com</a>
-              </div>
+          <aside class="contact__side">
+            <a class="info" href="mailto:nachonike17@gmail.com">
+              <span>Email</span>
+              <strong>nachonike17@gmail.com</strong>
+            </a>
+            <div class="info">
+              <span>Қала</span>
+              <strong>Шымкент, Қазақстан</strong>
             </div>
-            <div class="contact__card glass">
-              <i class="fa-solid fa-location-dot"></i>
-              <div>
-                <strong>Орналасқан жері</strong>
-                <span>Шымкент, Қазақстан</span>
-              </div>
+            <div class="info">
+              <span>Жауап</span>
+              <strong>24 сағат ішінде</strong>
             </div>
-            <div class="contact__card glass">
-              <i class="fa-solid fa-clock"></i>
-              <div>
-                <strong>Жауап уақыты</strong>
-                <span>24 сағат ішінде</span>
-              </div>
+            <div class="socials">
+              <a href="https://t.me/nurissingo" target="_blank" rel="noopener">Telegram</a>
+              <a href="https://wa.me/77074312016" target="_blank" rel="noopener">WhatsApp</a>
+              <a href="https://instagram.com/nurissingo" target="_blank" rel="noopener">Instagram</a>
+              <a href="https://github.com/nurissingo" target="_blank" rel="noopener">GitHub</a>
             </div>
-
-            <div class="social-links">
-              <a href="https://t.me/nurissingo" class="social-link glass" target="_blank" rel="noopener" aria-label="Telegram">
-                <i class="fa-brands fa-telegram"></i>
-              </a>
-              <a href="https://wa.me/+77074312016" class="social-link glass" target="_blank" rel="noopener" aria-label="WhatsApp">
-                <i class="fa-brands fa-whatsapp"></i>
-              </a>
-              <a href="https://instagram.com/nurissingo" class="social-link glass" target="_blank" rel="noopener" aria-label="Instagram">
-                <i class="fa-brands fa-instagram"></i>
-              </a>
-              <a href="https://github.com/nurissingo" class="social-link glass" target="_blank" rel="noopener" aria-label="GitHub">
-                <i class="fa-brands fa-github"></i>
-              </a>
-            </div>
-          </div>
+          </aside>
         </div>
       </div>
     </section>
-
   </main>
 
-  <!-- ===== FOOTER ===== -->
   <footer class="footer">
     <div class="container footer__inner">
-      <p>&copy; 2026 Боранбек Нұрислам Маккайлұлы. Барлық құқықтар қорғалған.</p>
-      <p class="footer__made">Жасалған <i class="fa-solid fa-heart"></i> мен <i class="fa-solid fa-code"></i> арқылы</p>
+      <p>© 2026 Боранбек Нұрислам Маккайлұлы</p>
+      <a href="#hero">Жоғарыға</a>
     </div>
   </footer>
 
-  <script src="/script.js"></script>
-  <script type="module" src="/src/main.tsx"></script>
+  <script src="script.js"></script>
 </body>
 </html>
