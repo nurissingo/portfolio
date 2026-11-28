@@ -165,6 +165,7 @@ em { color: var(--red); font-style: normal; }
 .portrait img {
   aspect-ratio: 3/4;
   object-fit: cover;
+  object-position: center 22%;
   filter: grayscale(100%);
   transition: filter .4s;
 }
@@ -446,8 +447,8 @@ p { margin: 0 0 18px; }
   .nav nav.open { display: flex; }
   .hero { grid-template-columns: 1fr; padding-top: 35px; }
   .hero h1 { font-size: clamp(53px, 13vw, 80px); margin: 25px 0; }
-  .portrait { max-width: 350px; }
-  .portrait img { aspect-ratio: 4/3; }
+  .portrait { max-width: 100%; margin-inline: auto; }
+  .portrait img { aspect-ratio: 4/5; object-position: center 18%; }
   .metrics div { padding: 16px 5px; }
   .metrics div + div { padding-left: 10px; }
   .metrics b { font-size: clamp(23px, 7vw, 40px); }
