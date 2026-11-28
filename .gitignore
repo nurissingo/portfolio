@@ -7,3 +7,4 @@ dist
 .DS_Store
 index.built.html
 _backup/
+.superpowers/

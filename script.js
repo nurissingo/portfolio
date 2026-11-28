@@ -1,122 +1,73 @@
-document.addEventListener('DOMContentLoaded', () => {
-  initNavigation();
-  initActiveLinks();
-  initContactForm();
+'use strict';
+
+const menu = document.querySelector('#menu');
+const links = document.querySelector('#links');
+
+function closeMenu() {
+  links.classList.remove('open');
+  menu.setAttribute('aria-expanded', 'false');
+}
+
+menu.addEventListener('click', () => {
+  const open = links.classList.toggle('open');
+  menu.setAttribute('aria-expanded', String(open));
+});
+links.addEventListener('click', (e) => { if (e.target.closest('a')) closeMenu(); });
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && links.classList.contains('open')) { closeMenu(); menu.focus(); }
+});
+document.addEventListener('click', (e) => {
+  if (!links.contains(e.target) && !menu.contains(e.target)) closeMenu();
 });
 
-function initNavigation() {
-  const toggle = document.getElementById('navToggle');
-  const links = document.getElementById('navLinks');
-  if (!toggle || !links) return;
+const form = document.querySelector('#contactForm');
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  if (!form.reportValidity()) return;
+  const d = new FormData(form);
+  const name = String(d.get('name')).trim();
+  const email = String(d.get('email')).trim();
+  const message = String(d.get('message')).trim();
+  if (name.length < 2 || message.length < 10) {
+    document.querySelector('#formStatus').textContent = 'Атыңызды және жоба сипаттамасын толық енгізіңіз.';
+    return;
+  }
+  const text = [
+    'Сәлем! NURIS.dev портфолиосынан хабарлама:',
+    `Аты: ${name}`,
+    `Email: ${email}`,
+    'Жоба:',
+    message,
+  ].join('\n');
+  const url = 'https://wa.me/77074312016?text=' + encodeURIComponent(text);
+  document.querySelector('#formStatus').textContent = 'WhatsApp-та хабарламаны растап жіберіңіз. Формадағы мәтін сақталды.';
+  window.location.assign(url);
+});
 
-  const close = () => {
-    links.classList.remove('open');
-    toggle.setAttribute('aria-expanded', 'false');
-  };
+const projects = document.querySelector('.projects');
+const cards = [...projects.querySelectorAll('.project')];
+cards.forEach((card, i) => {
+  card.dataset.category = [0, 2, 3, 4].includes(i) ? 'education' : 'business';
+});
+document.querySelectorAll('[data-filter]').forEach((btn) => btn.addEventListener('click', () => {
+  const f = btn.dataset.filter;
+  document.querySelectorAll('[data-filter]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+  projects.classList.toggle('filtered', f !== 'all');
+  cards.forEach((c) => { c.hidden = f !== 'all' && c.dataset.category !== f; });
+}));
 
-  toggle.addEventListener('click', () => {
-    const isOpen = links.classList.toggle('open');
-    toggle.setAttribute('aria-expanded', String(isOpen));
-  });
-
-  links.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', close);
-  });
-
-  document.addEventListener('click', (event) => {
-    if (!toggle.contains(event.target) && !links.contains(event.target)) close();
-  });
+const progress = document.querySelector('.progress');
+function updateProgress() {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  progress.style.width = (max > 0 ? 100 * scrollY / max : 0) + '%';
 }
+addEventListener('scroll', updateProgress, { passive: true });
+addEventListener('resize', updateProgress);
+updateProgress();
 
-function initActiveLinks() {
-  const sections = document.querySelectorAll('section[id]');
-  const navLinks = document.querySelectorAll('.nav__link:not(.nav__link--cta)');
-
-  const mark = () => {
-    let current = '';
-    sections.forEach((section) => {
-      if (window.scrollY >= section.offsetTop - 90) current = section.id;
-    });
-    navLinks.forEach((link) => {
-      link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
-    });
-  };
-
-  window.addEventListener('scroll', mark, { passive: true });
-  mark();
-}
-
-const WHATSAPP_NUMBER = '77074312016';
-
-function initContactForm() {
-  const form = document.getElementById('contactForm');
-  const successMsg = document.getElementById('formSuccess');
-  if (!form) return;
-
-  const validators = {
-    name: (value) => {
-      if (!value.trim()) return 'Атыңызды енгізіңіз';
-      if (value.trim().length < 2) return 'Аты кемінде 2 әріп болуы керек';
-      return '';
-    },
-    email: (value) => {
-      if (!value.trim()) return 'Email мекенжайын енгізіңіз';
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return 'Дұрыс email енгізіңіз';
-      return '';
-    },
-    message: (value) => {
-      if (!value.trim()) return 'Хабарламаны жазыңыз';
-      if (value.trim().length < 10) return 'Хабарлама кемінде 10 әріп болуы керек';
-      return '';
-    },
-  };
-
-  const showError = (fieldId, message) => {
-    const errorEl = document.getElementById(`${fieldId}Error`);
-    const input = document.getElementById(fieldId);
-    if (errorEl) errorEl.textContent = message;
-    input.classList.toggle('is-invalid', Boolean(message));
-  };
-
-  const validateField = (fieldId) => {
-    const input = document.getElementById(fieldId);
-    const error = validators[fieldId](input.value);
-    showError(fieldId, error);
-    return !error;
-  };
-
-  ['name', 'email', 'message'].forEach((fieldId) => {
-    const input = document.getElementById(fieldId);
-    input.addEventListener('blur', () => validateField(fieldId));
-    input.addEventListener('input', () => {
-      const errorEl = document.getElementById(`${fieldId}Error`);
-      if (errorEl && errorEl.textContent) validateField(fieldId);
-    });
-  });
-
-  form.addEventListener('submit', (event) => {
-    event.preventDefault();
-    const ok = ['name', 'email', 'message'].map(validateField).every(Boolean);
-    if (!ok) return;
-
-    const name = document.getElementById('name').value.trim();
-    const email = document.getElementById('email').value.trim();
-    const message = document.getElementById('message').value.trim();
-    const text = encodeURIComponent(
-      [
-        'Сәлем! NURIS.dev портфолио сайтынан хабарлама:',
-        '',
-        `Аты: ${name}`,
-        `Email: ${email}`,
-        '',
-        'Хабарлама:',
-        message,
-      ].join('\n'),
-    );
-
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, '_blank', 'noopener,noreferrer');
-    if (successMsg) successMsg.hidden = false;
-    form.reset();
-    ['name', 'email', 'message'].forEach((fieldId) => showError(fieldId, ''));
-  });
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const observer = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('reveal'); observer.unobserve(e.target); }
+  }), { threshold: .12 });
+  document.querySelectorAll('.project, .section-head, .panel').forEach((el) => observer.observe(el));
 }
