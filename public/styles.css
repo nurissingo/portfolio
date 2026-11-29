@@ -225,14 +225,12 @@ p { margin: 0 0 18px; }
   gap: 55px 28px;
 }
 .project {
-  grid-column: span 7;
+  grid-column: span 6;
   min-width: 0;
   border-top: 1px solid var(--ink);
   padding-top: 12px;
-}
-.project:nth-child(odd):not(.featured) {
-  grid-column: span 5;
-  margin-top: 100px;
+  display: flex;
+  flex-direction: column;
 }
 .project.featured {
   grid-column: 1 / -1;
@@ -247,12 +245,15 @@ p { margin: 0 0 18px; }
   overflow: hidden;
   background: #d5cec0;
   position: relative;
+  aspect-ratio: 16 / 10;
+  width: 100%;
 }
 .shot:after {
   content: '↗';
   position: absolute;
   right: 12px;
   top: 12px;
+  z-index: 1;
   background: var(--paper);
   color: var(--ink);
   width: 42px;
@@ -264,11 +265,15 @@ p { margin: 0 0 18px; }
 }
 .shot:hover:after { background: var(--red); color: #fff; }
 .shot img {
-  aspect-ratio: 16/10;
-  object-fit: contain;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
   transition: transform .7s cubic-bezier(.2, .8, .2, 1);
 }
-.shot:hover img { transform: scale(1.045); }
+.shot:hover img { transform: scale(1.04); }
 
 .project-body { padding: 20px 0; }
 .project-body p:not(.kicker) { max-width: 560px; color: var(--muted); }
@@ -454,8 +459,7 @@ p { margin: 0 0 18px; }
   .metrics b { font-size: clamp(23px, 7vw, 40px); }
   .metrics span { font-size: 10px; }
   .projects { display: block; }
-  .project,
-  .project:nth-child(odd):not(.featured) { margin: 0 0 30px; }
+  .project { margin: 0 0 30px; }
   .project.featured { display: block; }
   .bento,
   .services,
