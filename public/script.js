@@ -39,7 +39,7 @@ form.addEventListener('submit', (e) => {
     'Жоба:',
     message,
   ].join('\n');
-  const url = 'https://wa.me/77074312016?text=' + encodeURIComponent(text);
+  const url = 'https://wa.me/77022373988?text=' + encodeURIComponent(text);
   document.querySelector('#formStatus').textContent = 'WhatsApp-та хабарламаны растап жіберіңіз. Формадағы мәтін сақталды.';
   window.location.assign(url);
 });
