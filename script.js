@@ -46,9 +46,6 @@ form.addEventListener('submit', (e) => {
 
 const projects = document.querySelector('.projects');
 const cards = [...projects.querySelectorAll('.project')];
-cards.forEach((card, i) => {
-  card.dataset.category = [0, 2, 3, 4].includes(i) ? 'education' : 'business';
-});
 document.querySelectorAll('[data-filter]').forEach((btn) => btn.addEventListener('click', () => {
   const f = btn.dataset.filter;
   document.querySelectorAll('[data-filter]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
